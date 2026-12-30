@@ -22,12 +22,16 @@ fix:
 format:
     uv run ruff format .
 
+# Check formatting without modifying files
+format-check:
+    uv run ruff format --check .
+
 # Run static type checking
 typecheck:
     uv run ty check
 
-# Run lint, typecheck, and tests
-check: lint typecheck test
+# Run lint, format check, typecheck, and tests
+check: lint format-check typecheck test
     @echo "All checks passed."
 
 # Build source and wheel distributions
