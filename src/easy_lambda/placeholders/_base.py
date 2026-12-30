@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import operator
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from typing import Any, ClassVar
 
 
@@ -12,6 +12,16 @@ class _PlaceholderBooleanError(TypeError):
         super().__init__(
             f"{name} is a placeholder and cannot be used as a boolean; "
             "use AND(), OR(), or NOT() with predicates instead"
+        )
+
+
+class _PlaceholderIterationError(TypeError):
+    """Raised when a placeholder is iterated directly."""
+
+    def __init__(self, name: str) -> None:
+        super().__init__(
+            f"{name} is a placeholder and cannot be iterated directly; "
+            "call the generated lambda with a real iterable first"
         )
 
 
@@ -35,6 +45,9 @@ class _Placeholder:
 
     def __bool__(self) -> bool:
         raise _PlaceholderBooleanError(self._name)
+
+    def __iter__(self) -> Iterator[Any]:
+        raise _PlaceholderIterationError(self._name)
 
     def _binary(self, other: Any, op: Callable[[Any, Any], Any]) -> Callable[[Any], Any]:
         if isinstance(other, _Placeholder):
