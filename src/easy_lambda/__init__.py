@@ -25,7 +25,3 @@ __all__ = [
     "either",
     "negate",
 ]
-
-
-def main() -> None:
-    print("Hello from easy-lambda!")
