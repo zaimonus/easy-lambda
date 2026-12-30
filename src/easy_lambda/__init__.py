@@ -2,7 +2,7 @@
 
 from .composition import X, combine
 from .iterators import F, G, M, R
-from .placeholders import B, D, L, N, S, T
+from .placeholders import B, D, L, N, O, S, T
 from .predicates import AND, NOT, OR, both, either, negate
 
 __all__ = [
@@ -15,6 +15,7 @@ __all__ = [
     "M",
     "N",
     "NOT",
+    "O",
     "OR",
     "R",
     "S",

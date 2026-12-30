@@ -3,6 +3,7 @@
 from ._boolean import _Boolean
 from ._containers import _Dict, _List, _Tuple
 from ._number import _Number
+from ._object import _Object
 from ._string import _String
 
 N = _Number()
@@ -11,5 +12,6 @@ B = _Boolean()
 L = _List()
 T = _Tuple()
 D = _Dict()
+O = _Object()  # noqa: E741
 
-__all__ = ["B", "D", "L", "N", "S", "T"]
+__all__ = ["B", "D", "L", "N", "O", "S", "T"]
